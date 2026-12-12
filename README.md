@@ -11,11 +11,17 @@ Drop files, screenshots, links, text, recordings — even windows. Grab them bac
 
 <img src="public/demo.gif" alt="Ledge demo" width="710">
 
-[Download](https://github.com/DHLbigmonster/ledge/releases/latest) · [Website](https://ledgeformac.github.io/) · [Report an issue](https://github.com/DHLbigmonster/ledge/issues)
+[Download](https://github.com/DHLbigmonster/ledge/releases/latest) · [Website](https://ledgeformac.github.io/) · [中文官网](https://ledgeformac.github.io/zh/) · [Report an issue](https://github.com/DHLbigmonster/ledge/issues)
 
 </div>
 
 ---
+
+## Try it with your next screenshot
+
+Drag a screenshot to the top edge of your Mac, switch to a chat, then drag it out of Ledge into the message. No notch required.
+
+**第一次用纳岛？** 把截图拖到屏幕顶边，切到聊天窗口，再把截图拖进输入框。没有刘海的 Mac 也能用。
 
 ## 🆕 What's new in 0.9.34
 

@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from 'react'
+import { useRef, useEffect } from 'react'
 import '../App.css'
 import { Reveal } from '../hooks/useReveal'
 import NewsletterSignup from '../components/NewsletterSignup'
@@ -20,7 +20,7 @@ const copy = {
     openingNote: 'Free public beta. On first launch, macOS may ask you to confirm opening it in System Settings → Privacy & Security.',
     heroTitle1: 'A Dynamic Island for Mac',
     heroTitle2: 'that gets things done.',
-    heroSub: 'Drop in files, screenshots, links, even windows. Pull them out whenever. The rest of the time, it stays out of your way.',
+    heroSub: 'Drag a screenshot to the top of your screen. Switch to a chat, then drag it into the conversation. It works with files, links and text, too.',
     heroDetail: 'Ledge turns the MacBook notch—or the top edge of a notchless Mac—into a temporary file shelf for files, screenshots, links, text and windows.',
     items: 'items',
     featuresTitle: 'What it does',
@@ -90,7 +90,7 @@ const copy = {
     openingNote: '免费公开测试版。首次打开时，macOS 可能要求前往“系统设置 → 隐私与安全性”确认打开。',
     heroTitle1: '真正能干活的',
     heroTitle2: 'Mac 灵动岛。',
-    heroSub: '文件、截图、链接，甚至窗口，拖进去就好。要用的时候拿出来。其余时间，它安安静静待在顶上。',
+    heroSub: '把截图拖到屏幕顶边，切到聊天窗口，再拖进去发送。文件、链接和文字也可以这样传。',
     heroDetail: 'Ledge 纳岛是一款免费公开测试中的 Mac 灵动岛软件：把 MacBook 刘海（无刘海机型则是屏幕顶边）变成文件、截图、链接、文字和窗口的临时暂存架。',
     items: '项',
     featuresTitle: '它能做什么',
@@ -223,14 +223,43 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
   const lang: Lang = forceLang ?? 'en'
   const t = copy[lang]
 
-  // 首屏鼠标视差
-  const [tilt, setTilt] = useState({ x: 0, y: 0 })
-  function onHeroMouseMove(e: MouseEvent<HTMLElement>) {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width - 0.5
-    const y = (e.clientY - rect.top) / rect.height - 0.5
-    setTilt({ x, y })
-  }
+  const hero = useRef<HTMLElement>(null)
+  const demo = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const section = hero.current
+    const target = demo.current
+    if (!section || !target) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    let px = 0, py = 0
+    function reset() {
+      cancelAnimationFrame(frame)
+      frame = 0
+      target!.style.transform = ''
+    }
+    function move(event: MouseEvent) {
+      if (reduced.matches) return
+      px = event.clientX
+      py = event.clientY
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const rect = section!.getBoundingClientRect()
+        const x = (px - rect.left) / rect.width - 0.5
+        const y = (py - rect.top) / rect.height - 0.5
+        target!.style.transform = `translate3d(${x * 14}px, ${y * 10}px, 0) rotateX(${-y * 3}deg) rotateY(${x * 4}deg)`
+      })
+    }
+    section.addEventListener('mousemove', move)
+    section.addEventListener('mouseleave', reset)
+    reduced.addEventListener('change', reset)
+    return () => {
+      reset()
+      section.removeEventListener('mousemove', move)
+      section.removeEventListener('mouseleave', reset)
+      reduced.removeEventListener('change', reset)
+    }
+  }, [])
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-white font-sans text-neutral-900 antialiased">
@@ -273,8 +302,7 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
       {/* Hero（鼠标视差） */}
       <section
         className="relative mx-auto max-w-5xl px-6 pb-10 pt-16 text-center sm:pt-24"
-        onMouseMove={onHeroMouseMove}
-        onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+        ref={hero}
       >
         <h1 className="hero-rise mx-auto max-w-3xl text-balance text-4xl font-semibold leading-[1.12] tracking-tight sm:text-6xl">
           {t.heroTitle1}
@@ -303,14 +331,12 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
           {t.openingNote}
         </p>
         <div
-          className="hero-rise parallax mt-16"
-          style={{
-            animationDelay: '380ms',
-            transform: `translate3d(${tilt.x * 14}px, ${tilt.y * 10}px, 0) rotateX(${-tilt.y * 3}deg) rotateY(${tilt.x * 4}deg)`,
-            perspective: '800px',
-          }}
+          className="hero-rise mt-16"
+          style={{ animationDelay: '380ms' }}
         >
-          <IslandDemo lang={lang} />
+          <div className="parallax" ref={demo} style={{ perspective: '800px' }}>
+            <IslandDemo lang={lang} />
+          </div>
         </div>
       </section>
 
