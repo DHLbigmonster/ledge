@@ -329,6 +329,11 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
         </div>
         <p className="hero-rise mx-auto mt-3 max-w-xl text-balance text-[12px] leading-relaxed text-neutral-400" style={{ animationDelay: '300ms' }}>
           {t.openingNote}
+          <span className="mt-2 block text-neutral-600">
+            {lang === 'zh'
+              ? '已安装纳岛？点击 Mac 菜单栏的纳岛图标 → “检查更新…”。'
+              : 'Already installed? Click Ledge in the Mac menu bar → Check for Updates…'}
+          </span>
         </p>
         <div
           className="hero-rise mt-16"

@@ -17,6 +17,12 @@ Drop files, screenshots, links, text, recordings — even windows. Grab them bac
 
 ---
 
+## Updating Ledge · 如何更新
+
+Already installed? Click Ledge in the Mac menu bar → **Check for Updates…**. If an update is available, follow the prompts to install and relaunch. No need to uninstall first.
+
+已安装纳岛？点击 Mac 菜单栏的纳岛图标 → **检查更新…**。有新版本时，按提示安装并重新打开即可，无需先卸载。[查看已发布版本](https://github.com/DHLbigmonster/ledge/releases)
+
 ## Try it with your next screenshot
 
 Drag a screenshot to the top edge of your Mac, switch to a chat, then drag it out of Ledge into the message. No notch required.
