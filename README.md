@@ -2,6 +2,10 @@
 
 # Ledge for Mac · 纳岛
 
+[中文官网](https://ledgeformac.github.io/zh/) · [Website](https://ledgeformac.github.io/) · [Releases](https://github.com/DHLbigmonster/ledge/releases) · [反馈问题](https://github.com/DHLbigmonster/ledge/issues/new/choose)
+
+**功能预览（尚未公开发布）**：[原位截图与文字提取](https://ledgeformac.github.io/zh/#screenshot)。启用 ⌥A 后框选，按回车复制图片并关闭；只需部分文字时，点「提取文字」，在侧栏校对并选中，再按 ⌘C。
+
 **A free public-beta, work-focused Dynamic Island app for Mac.**
 Drop files, screenshots, links, text, recordings — even windows. Grab them back whenever.
 

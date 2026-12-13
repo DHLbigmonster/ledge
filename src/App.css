@@ -10,25 +10,14 @@
 /* ---------- 滚动显现 ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(10px);
   transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal-visible {
   opacity: 1;
   transform: none;
-}
-
-/* ---------- Hero 入场 ---------- */
-@keyframes heroRise {
-  from { opacity: 0; transform: translateY(32px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.hero-rise {
-  opacity: 0;
-  animation: heroRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* ---------- 首屏岛演示：物料飞入 + 落袋弹跳（4s 循环） ---------- */
@@ -41,7 +30,7 @@
 }
 .chip-fly {
   opacity: 0;
-  animation: chipFly 4s cubic-bezier(0.3, 0.8, 0.4, 1) infinite;
+  animation: chipFly 4s cubic-bezier(0.3, 0.8, 0.4, 1) 2;
 }
 
 @keyframes islandBounce {
@@ -51,7 +40,7 @@
   88%, 100% { transform: scale(1); }
 }
 .island-bounce {
-  animation: islandBounce 4s ease-in-out infinite;
+  animation: islandBounce 4s ease-in-out 2;
   transform-origin: top center;
 }
 
@@ -61,31 +50,7 @@
   50%      { opacity: 0.82; }
 }
 .capsule-breathe {
-  animation: capsuleBreathe 3.2s ease-in-out infinite;
-}
-
-/* ---------- 极光氛围（克制的单色石墨系，Kimi 式留白里的那一口呼吸） ---------- */
-@keyframes auroraDriftA {
-  0%   { transform: translate(-12%, -6%) scale(1) rotate(0deg); }
-  50%  { transform: translate(10%, 8%) scale(1.25) rotate(12deg); }
-  100% { transform: translate(-12%, -6%) scale(1) rotate(0deg); }
-}
-@keyframes auroraDriftB {
-  0%   { transform: translate(14%, 4%) scale(1.1) rotate(0deg); }
-  50%  { transform: translate(-8%, -10%) scale(0.9) rotate(-10deg); }
-  100% { transform: translate(14%, 4%) scale(1.1) rotate(0deg); }
-}
-.aurora-a {
-  animation: auroraDriftA 26s ease-in-out infinite;
-}
-.aurora-b {
-  animation: auroraDriftB 32s ease-in-out infinite;
-}
-
-/* ---------- 鼠标视差过渡 ---------- */
-.parallax {
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+  animation: capsuleBreathe 3.2s ease-in-out 2;
 }
 
 /* ---------- 卡片悬浮 ---------- */
@@ -96,19 +61,9 @@
   transform: translateY(-4px);
 }
 
-/* ---------- 大数字微光 ---------- */
-@keyframes specGlow {
-  0%, 100% { text-shadow: 0 0 0 rgba(255,255,255,0); }
-  50%      { text-shadow: 0 0 24px rgba(255,255,255,0.25); }
-}
-.spec-glow {
-  animation: specGlow 4.5s ease-in-out infinite;
-}
-
 /* 尊重系统的减弱动效设置 */
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .hero-rise, .chip-fly, .island-bounce, .capsule-breathe,
-  .aurora-a, .aurora-b, .parallax, .spec-glow {
+  .reveal, .chip-fly, .island-bounce, .capsule-breathe, .lift:hover {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

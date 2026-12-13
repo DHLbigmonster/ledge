@@ -1,4 +1,3 @@
-import { useRef, useEffect } from 'react'
 import '../App.css'
 import { Reveal } from '../hooks/useReveal'
 import NewsletterSignup from '../components/NewsletterSignup'
@@ -223,50 +222,12 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
   const lang: Lang = forceLang ?? 'en'
   const t = copy[lang]
 
-  const hero = useRef<HTMLElement>(null)
-  const demo = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const section = hero.current
-    const target = demo.current
-    if (!section || !target) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0
-    let px = 0, py = 0
-    function reset() {
-      cancelAnimationFrame(frame)
-      frame = 0
-      target!.style.transform = ''
-    }
-    function move(event: MouseEvent) {
-      if (reduced.matches) return
-      px = event.clientX
-      py = event.clientY
-      if (frame) return
-      frame = requestAnimationFrame(() => {
-        frame = 0
-        const rect = section!.getBoundingClientRect()
-        const x = (px - rect.left) / rect.width - 0.5
-        const y = (py - rect.top) / rect.height - 0.5
-        target!.style.transform = `translate3d(${x * 14}px, ${y * 10}px, 0) rotateX(${-y * 3}deg) rotateY(${x * 4}deg)`
-      })
-    }
-    section.addEventListener('mousemove', move)
-    section.addEventListener('mouseleave', reset)
-    reduced.addEventListener('change', reset)
-    return () => {
-      reset()
-      section.removeEventListener('mousemove', move)
-      section.removeEventListener('mouseleave', reset)
-      reduced.removeEventListener('change', reset)
-    }
-  }, [])
-
   return (
     <div className="relative min-h-screen overflow-x-clip bg-white font-sans text-neutral-900 antialiased">
       {/* 极光氛围：石墨色系，留白里的一口呼吸 */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[720px] overflow-hidden">
-        <div className="aurora-a absolute -top-40 left-[8%] h-[480px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(99,102,241,0.10),transparent)] blur-3xl" />
-        <div className="aurora-b absolute -top-32 right-[4%] h-[420px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(0,0,0,0.07),transparent)] blur-3xl" />
+        <div className="absolute -top-40 left-[8%] h-[480px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(99,102,241,0.10),transparent)]" />
+        <div className="absolute -top-32 right-[4%] h-[420px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(0,0,0,0.07),transparent)]" />
       </div>
 
       {/* 导航 */}
@@ -300,23 +261,22 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
         </div>
       </nav>
 
-      {/* Hero（鼠标视差） */}
+      {/* Hero */}
       <section
         className="relative mx-auto max-w-5xl px-6 pb-10 pt-16 text-center sm:pt-24"
-        ref={hero}
       >
-        <h1 className="hero-rise mx-auto max-w-3xl text-balance text-4xl font-semibold leading-[1.12] tracking-tight sm:text-6xl">
+        <h1 className="mx-auto max-w-3xl text-balance text-4xl font-semibold leading-[1.12] tracking-tight sm:text-6xl">
           {t.heroTitle1}
           <br />
           {t.heroTitle2}
         </h1>
-        <p className="hero-rise mx-auto mt-6 max-w-xl text-balance text-[17px] leading-relaxed text-neutral-500" style={{ animationDelay: '120ms' }}>
+        <p className="mx-auto mt-6 max-w-xl text-balance text-[17px] leading-relaxed text-neutral-500">
           {t.heroSub}
         </p>
-        <p className="hero-rise mx-auto mt-3 max-w-2xl text-balance text-[13px] leading-relaxed text-neutral-400" style={{ animationDelay: '180ms' }}>
+        <p className="mx-auto mt-3 max-w-2xl text-balance text-[13px] leading-relaxed text-neutral-400">
           {t.heroDetail}
         </p>
-        <div className="hero-rise mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: '240ms' }}>
+        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
             id="download"
             href={DOWNLOAD_LINK}
@@ -328,7 +288,7 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
           </a>
           <span className="text-[13px] text-neutral-400">{t.freeNote}</span>
         </div>
-        <p className="hero-rise mx-auto mt-3 max-w-xl text-balance text-[12px] leading-relaxed text-neutral-400" style={{ animationDelay: '300ms' }}>
+        <p className="mx-auto mt-3 max-w-xl text-balance text-[12px] leading-relaxed text-neutral-400">
           {t.openingNote}
           <span className="mt-2 block text-neutral-600">
             {lang === 'zh'
@@ -337,10 +297,8 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
           </span>
         </p>
         <div
-          className="hero-rise mt-16"
-          style={{ animationDelay: '380ms' }}
-        >
-          <div className="parallax" ref={demo} style={{ perspective: '800px' }}>
+          className="mt-16">
+          <div>
             <IslandDemo lang={lang} />
           </div>
         </div>
@@ -456,8 +414,8 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
             <p className="text-xs font-medium text-indigo-700">{lang === 'zh' ? '功能预览 · 当前公开版暂不包含' : 'Preview · Not in the public release yet'}</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight">{lang === 'zh' ? '截一张图，只复制需要的那行字。' : 'Capture the screen. Copy just the line you need.'}</h2>
             <p className="mt-4 text-sm leading-7 text-neutral-600">{lang === 'zh'
-              ? '启用 ⌥A 后，框选屏幕区域，在原处标注或遮挡隐私。点「提取文字」，在旁边对照原图校对，拖选后按 ⌘C，或一次复制全文。'
-              : 'Enable ⌥A, select an area, then annotate or redact in place. Choose Extract Text to proofread beside the image. Select a passage and press ⌘C, or copy everything.'}</p>
+              ? '启用 ⌥A 后，框选区域，在原处标注或遮挡隐私，按回车复制并关闭。点「提取文字」，在旁边对照原图校对，拖选后按 ⌘C，或一次复制全文。'
+              : 'Enable ⌥A, select an area, then annotate or redact in place. Press Return to copy and close. Choose Extract Text to proofread beside the image. Select a passage and press ⌘C, or copy everything.'}</p>
             <p className="mt-3 text-sm leading-6 text-neutral-600">{lang === 'zh' ? '文字识别在 Mac 上完成。提取订单号时，切换到「编号 / 代码」可关闭自动纠错。' : 'Recognition runs on your Mac. Switch to IDs / Code to turn off language correction for order numbers.'}</p>
           </div>
           <figure className="rounded-3xl bg-gradient-to-br from-indigo-100 via-sky-50 to-violet-100 p-6 sm:p-10">
@@ -479,7 +437,7 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
           <div className="mt-14 grid grid-cols-2 gap-8 sm:grid-cols-4">
             {t.specs.map((s, i) => (
               <Reveal key={s.label} delay={i * 100}>
-                <div className="spec-glow text-3xl font-semibold tracking-tight">{s.value}</div>
+                <div className="text-3xl font-semibold tracking-tight">{s.value}</div>
                 <div className="mt-2 text-[13px] text-white/45">{s.label}</div>
               </Reveal>
             ))}
