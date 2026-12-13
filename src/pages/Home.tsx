@@ -3,7 +3,7 @@ import '../App.css'
 import { Reveal } from '../hooks/useReveal'
 import NewsletterSignup from '../components/NewsletterSignup'
 import BeautifyShowcaseImage from '../components/BeautifyShowcaseImage'
-import { DOWNLOAD_LINK, ISSUES_LINK, RELEASE_LINK, goatEvent, sitePath } from '../site'
+import { DOWNLOAD_LINK, GITHUB_LINK, ISSUES_LINK, RELEASE_LINK, goatEvent, sitePath } from '../site'
 import {
   FolderDown, Link2, MonitorDown, ClipboardList, Layers3,
   ShieldCheck, WifiOff, Feather, ArrowDownToLine, Languages,
@@ -279,7 +279,8 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
               : <><span translate="no" className="notranslate">Ledge</span> 纳岛</>}
           </span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <a href={GITHUB_LINK} target="_blank" rel="noopener noreferrer" translate="no" className="notranslate py-2 text-xs font-medium text-neutral-700 hover:underline">GitHub ↗</a>
           <a
             translate="no"
             aria-label={lang === 'en' ? '切换为中文' : 'Switch to English'}
@@ -449,6 +450,26 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
       </section>
 
       {/* 指标 */}
+      <section id="screenshot" className="border-t border-neutral-100 bg-white">
+        <div className="mx-auto grid max-w-5xl items-center gap-8 px-6 py-16 md:grid-cols-2">
+          <div>
+            <p className="text-xs font-medium text-indigo-700">{lang === 'zh' ? '功能预览 · 当前公开版暂不包含' : 'Preview · Not in the public release yet'}</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight">{lang === 'zh' ? '截一张图，只复制需要的那行字。' : 'Capture the screen. Copy just the line you need.'}</h2>
+            <p className="mt-4 text-sm leading-7 text-neutral-600">{lang === 'zh'
+              ? '启用 ⌥A 后，框选屏幕区域，在原处标注或遮挡隐私。点「提取文字」，在旁边对照原图校对，拖选后按 ⌘C，或一次复制全文。'
+              : 'Enable ⌥A, select an area, then annotate or redact in place. Choose Extract Text to proofread beside the image. Select a passage and press ⌘C, or copy everything.'}</p>
+            <p className="mt-3 text-sm leading-6 text-neutral-600">{lang === 'zh' ? '文字识别在 Mac 上完成。提取订单号时，切换到「编号 / 代码」可关闭自动纠错。' : 'Recognition runs on your Mac. Switch to IDs / Code to turn off language correction for order numbers.'}</p>
+          </div>
+          <figure className="rounded-3xl bg-gradient-to-br from-indigo-100 via-sky-50 to-violet-100 p-6 sm:p-10">
+            <div className="rounded-2xl bg-white p-5 shadow-lg shadow-indigo-900/10">
+              <figcaption className="mb-4 text-xs font-medium text-neutral-500">{lang === 'zh' ? '提取文字 · 选区示例' : 'Extract Text · Sample selection'}</figcaption>
+              <p className="leading-8">{lang === 'zh' ? '订单号' : 'Order ID'}<br /><mark className="bg-blue-200 px-1 font-mono text-neutral-900">LD-20261213-9087</mark></p>
+              <p className="mt-4 border-t border-neutral-100 pt-3 text-xs text-neutral-600">⌘C · {lang === 'zh' ? '只复制选中的编号' : 'Copy only the selected ID'}</p>
+            </div>
+          </figure>
+        </div>
+      </section>
+
       <section className="bg-black text-white">
         <div className="mx-auto max-w-5xl px-6 py-24 text-center">
           <Reveal>

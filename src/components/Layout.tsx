@@ -20,7 +20,8 @@ export default function Layout({ children, lang = 'en' }: { children: ReactNode;
             <span translate="no" className="notranslate">{zh ? 'Ledge 纳岛' : 'Ledge for Mac'}</span>
           </span>
         </a>
-        <div className="flex items-center gap-4 text-[13px] text-neutral-500">
+        <div className="flex items-center gap-2 sm:gap-3 text-[13px] text-neutral-500">
+          <a href={GITHUB_LINK} target="_blank" rel="noopener noreferrer" translate="no" className="notranslate py-2 text-xs font-medium text-neutral-700 hover:underline">GitHub ↗</a>
           <a href={sitePath(zh ? '/zh/guides/mac-lingdongdao/' : '/features/file-shelf/')} className="hidden transition hover:text-neutral-900 sm:inline">{zh ? '使用指南' : 'Features'}</a>
           <a href={sitePath('/faq/')} className="transition hover:text-neutral-900">{zh ? '常见问题' : 'FAQ'}</a>
           <a href={sitePath(zh ? '/guides/macbook-notch-app/' : '/zh/')} {...goatEvent('language-switch')} className="transition hover:text-neutral-900">{zh ? 'EN' : 'ZH'}</a>
