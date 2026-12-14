@@ -3,6 +3,26 @@
     <channel>
         <title>Ledge</title>
         <item>
+            <title>0.9.36</title>
+            <pubDate>Mon, 14 Dec 2026 13:46:41 +0800</pubDate>
+            <sparkle:version>202612140543</sparkle:version>
+            <sparkle:shortVersionString>0.9.36</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<p><b>纳岛 0.9.36 · 工具栏可以放在顶部了</b></p>
+<ul>
+<li>在「设置 → 通用」切换左侧或顶部，保留工具和顺序。</li>
+<li>截图原位标注，回车复制；文字识别在本机完成。</li>
+<li>控制 Apple Music 或 Spotify，点封面回到播放器。</li>
+<li>整叠固定，修复双屏展开裁切。升级后可随时在设置中回看新版亮点。</li>
+</ul>
+<p>通用版，Intel 真机测试待补。</p>
+<p><b>What’s new in Ledge</b></p>
+<p>Move your tools to the top in Settings → General. Mark up screenshots, copy text locally, control music, and pin stacks. Fixed clipping on dual displays. Reopen these highlights anytime in Settings.</p>
+<p>Universal. Intel hardware testing is pending.</p>
+]]></description>
+            <enclosure url="https://github.com/DHLbigmonster/ledge/releases/download/v0.9.36/Ledge-0.9.36.dmg" length="4609854" type="application/octet-stream" sparkle:edSignature="d4xyi59Q0RWvlVRiVIZ3TETeAse7vG51tzcDAUO7WxXuLpcNFjmu9fIq5P6BKAS4unzQadBkF6/UNaKzsK+1DQ=="/>
+        </item>
+        <item>
             <title>0.9.34</title>
             <pubDate>Fri, 18 Sep 2026 19:23:15 +0800</pubDate>
             <sparkle:version>202609181121</sparkle:version>
