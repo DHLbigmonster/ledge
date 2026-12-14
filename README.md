@@ -4,7 +4,7 @@
 
 [中文官网](https://ledgeformac.github.io/zh/) · [Website](https://ledgeformac.github.io/) · [Releases](https://github.com/DHLbigmonster/ledge/releases) · [反馈问题](https://github.com/DHLbigmonster/ledge/issues/new/choose)
 
-**功能预览（尚未公开发布）**：[原位截图与文字提取](https://ledgeformac.github.io/zh/#screenshot)。启用 ⌥A 后框选，按回车复制图片并关闭；只需部分文字时，点「提取文字」，在侧栏校对并选中，再按 ⌘C。
+**0.9.36 新增**：[原位截图标注与本机文字识别](https://ledgeformac.github.io/zh/#screenshot)。启用 ⌥A 后框选，直接标注，按回车复制图片。只需一行文字？点「提取文字」，在原图旁校对，选中后按 ⌘C。
 
 **A free public-beta, work-focused Dynamic Island app for Mac.**
 Drop files, screenshots, links, text, recordings — even windows. Grab them back whenever.
@@ -32,6 +32,17 @@ Already installed? Click Ledge in the Mac menu bar → **Check for Updates…**.
 Drag a screenshot to the top edge of your Mac, switch to a chat, then drag it out of Ledge into the message. No notch required.
 
 **第一次用纳岛？** 把截图拖到屏幕顶边，切到聊天窗口，再把截图拖进输入框。没有刘海的 Mac 也能用。
+
+## 🆕 What's new in 0.9.36
+
+- 🧰 **Choose your tools** — keep the sidebar on the left or switch to a compact bar at the top. Choose up to four of the five tools in Settings → General.
+- 🎵 **Music controls** — control Apple Music or Spotify from the island. Click the album art to open the player.
+- 📸 **Screenshot markup and on-device OCR** — annotate a capture in place or choose **Extract Text** to copy just the lines you need. Recognition runs on your Mac.
+- 📌 **Pinned stacks** — pin a whole stack to keep related items together.
+- ✨ **What’s new** — review the changes before updating. After upgrading, see the highlights once and reopen them anytime from Settings → General.
+- 🖥 **Dual displays** — fixed a bug that could cut off part of the Ledge window when it expanded on a two-display setup.
+
+**Compatibility:** One Universal build for Apple silicon and Intel. Testing on an Intel Mac is still pending for 0.9.36.
 
 ## 🆕 What's new in 0.9.34
 
@@ -85,7 +96,7 @@ Your desktop is not a storage system. Ledge lives in the notch — hover, drop, 
 | Drag text out into any input field | ✅ Native drag, works in web & Electron apps | ❌ |
 | Clipboard capture (images / text) | ✅ Optional, password managers hard-blocked | ❌ |
 | Copy a link, then double-click to open it | ✅ | ❌ |
-| AirDrop / beautify / record tools | ✅ Vertical drop targets | Varies |
+| AirDrop / beautify / record tools | ✅ Left sidebar or compact top bar | Varies |
 | Works on Macs without a notch | ✅ Slim opaque-black Top Handle | ✅ |
 | Local-only, zero account | ✅ Core makes no network calls | ✅ |
 
@@ -144,7 +155,7 @@ Ledge uses Sparkle for automatic update checks. Sparkle reads the signed appcast
 | Delete hovered item | `⌘ ⌫` (while open; pinned items must be unpinned first) |
 | Close the island | `Esc` |
 
-All remappable in **Settings** (gear icon, top-right of the island). In Settings you can also toggle each sidebar tool module on or off and choose a 6, 24, or 72-hour retention window for temporary items (24 hours by default).
+All remappable in **Settings** (gear icon, top-right of the island). In Settings, choose the left sidebar or compact top bar, customise your tools, and set how long to keep temporary items (6, 24, or 72 hours; 24 by default).
 
 ---
 
@@ -191,7 +202,11 @@ Found a bug? Have an idea? [Open an issue](https://github.com/DHLbigmonster/ledg
 <details>
 <summary>中文简介</summary>
 
-纳岛（Ledge）把 MacBook 的刘海变成一个本地收纳架：文件、截图、链接、窗口都能拖进去，随时取回。支持框选多选与整批拖出、拖拽排序（落点指示线）、已有素材防重复入库、批量堆叠、隔空投送专区、剪贴板捕获、会议录音与永久固定。固定素材会被"清空"和删除操作保护。核心内容留在本机，没有账号、云同步或应用内使用遥测；Sparkle 仅通过 GitHub Pages 更新源和 GitHub Releases 检查、获取更新。设置里可以单独显示或隐藏侧边栏的每个工具模块。没有刘海的 Mac（含 Intel）会显示贴顶的纯黑 Top Handle，同一安装包通用。
+纳岛（Ledge）把 MacBook 的刘海变成一个本地收纳架：文件、截图、链接、窗口都能拖进去，随时取回。支持框选多选与整批拖出、拖拽排序（落点指示线）、已有素材防重复入库、批量堆叠、隔空投送专区、剪贴板捕获、会议录音与永久固定。固定素材会被"清空"和删除操作保护。核心内容留在本机，没有账号、云同步或应用内使用遥测；Sparkle 仅通过 GitHub Pages 更新源和 GitHub Releases 检查、获取更新。没有刘海的 Mac 会显示贴顶的纯黑 Top Handle。
+
+**0.9.36** 可选左侧栏或顶部紧凑栏。在「设置 → 通用」中从五个工具里最多勾选四个。在岛内控制 Apple Music 或 Spotify，点击专辑封面即可打开播放器。截图后可原位标注或在本机识别文字。新版还支持固定整个堆叠，并修复了双屏下窗口展开时内容被裁切的问题。
+
+Apple 芯片和 Intel Mac 共用一个 Universal 安装包；0.9.36 的 Intel 实机验证尚未完成。
 
 </details>
 

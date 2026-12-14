@@ -12,6 +12,22 @@ export default function Changelog() {
 
       <article className="mt-14 rounded-3xl border border-neutral-200/70 p-7 sm:p-9">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-2xl font-semibold">v0.9.36</h2>
+          <time dateTime="2026-12-14" className="text-[12px] text-neutral-400">Released December 14, 2026</time>
+        </div>
+        <p className="mt-3 text-[14px] leading-relaxed text-neutral-500">Keep the sidebar on the left or move your tools into a compact bar at the top. Choose up to four of the five tools in Settings → General.</p>
+        <ul className="mt-6 list-disc space-y-2 pl-5 text-[14px] leading-relaxed text-neutral-700">
+          <li>Control Apple Music or Spotify from the island. Click the album art to open the player.</li>
+          <li>Annotate screenshots in place or choose Extract Text to copy selected lines. OCR runs on your Mac.</li>
+          <li>Pin a whole stack instead of pinning each item separately.</li>
+          <li>See what changed when you update. Reopen the highlights from Settings → General.</li>
+          <li>Fixed a bug that could clip the Ledge window as it expanded on dual-display setups.</li>
+        </ul>
+        <p className="mt-3 text-[14px] leading-relaxed text-neutral-500">The Universal download includes both Apple silicon and Intel versions. Testing on an Intel Mac is still pending for this release.</p>
+      </article>
+
+      <article className="mt-6 rounded-3xl border border-neutral-200/70 p-7 sm:p-9">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-2xl font-semibold">v0.9.34</h2>
           <time dateTime="2026-09-18" className="text-[12px] text-neutral-400">Released September 18, 2026</time>
         </div>

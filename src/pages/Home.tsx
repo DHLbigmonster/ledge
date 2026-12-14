@@ -411,7 +411,7 @@ export default function Home({ forceLang }: { forceLang?: Lang } = {}) {
       <section id="screenshot" className="border-t border-neutral-100 bg-white">
         <div className="mx-auto grid max-w-5xl items-center gap-8 px-6 py-16 md:grid-cols-2">
           <div>
-            <p className="text-xs font-medium text-indigo-700">{lang === 'zh' ? '功能预览 · 当前公开版暂不包含' : 'Preview · Not in the public release yet'}</p>
+            <p className="text-xs font-medium text-indigo-700">{lang === 'zh' ? '截屏标注 · 本机文字识别' : 'Screenshot markup · On-device OCR'}</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight">{lang === 'zh' ? '截一张图，只复制需要的那行字。' : 'Capture the screen. Copy just the line you need.'}</h2>
             <p className="mt-4 text-sm leading-7 text-neutral-600">{lang === 'zh'
               ? '启用 ⌥A 后，框选区域，在原处标注或遮挡隐私，按回车复制并关闭。点「提取文字」，在旁边对照原图校对，拖选后按 ⌘C，或一次复制全文。'
